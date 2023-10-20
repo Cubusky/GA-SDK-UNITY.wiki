@@ -126,18 +126,20 @@ namespace GameAnalyticsSDK.Wrapper
 }
 ```
 
+Bla bla bla stuff about `GameAnalyics.Playbox` plugin.
+
 ### Game Ops
 
 Game Analytics has several features for gaming operations. Namely, it allows you to set up remote configs and A/B testing if your wrapper supports it. Should you wish to focus your efforts somewhere else, you can omit these features and replace the methods for it with the following code:
 
 ```csharp
-	private static string getRemoteConfigsValueAsString(string key, string defaultValue) => defaultValue;
-	private static bool isRemoteConfigsReady() => default;
-	private static string getRemoteConfigsContentAsString() => string.Empty;
-        private static string getABTestingId() => string.Empty;
-        private static string getABTestingVariantId() => string.Empty;
-	public static string getUserId() => string.Empty;
-        private static void configureAutoDetectAppVersion(bool flag) { }
+private static string getRemoteConfigsValueAsString(string key, string defaultValue) => defaultValue;
+private static bool isRemoteConfigsReady() => default;
+private static string getRemoteConfigsContentAsString() => string.Empty;
+private static string getABTestingId() => string.Empty;
+private static string getABTestingVariantId() => string.Empty;
+public static string getUserId() => string.Empty;
+private static void configureAutoDetectAppVersion(bool flag) { }
 ```
 
 ### Debugging
