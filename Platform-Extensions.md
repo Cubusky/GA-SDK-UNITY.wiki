@@ -126,15 +126,29 @@ namespace GameAnalyticsSDK.Wrapper
 }
 ```
 
+### Game Ops
+
+Game Analytics has several features for gaming operations. Namely, it allows you to set up remote configs and A/B testing if your wrapper supports it. Should you wish to focus your efforts somewhere else, you can omit these features and replace the methods for it with the following code:
+
+```csharp
+	private static string getRemoteConfigsValueAsString(string key, string defaultValue) => defaultValue;
+	private static bool isRemoteConfigsReady() => default;
+	private static string getRemoteConfigsContentAsString() => string.Empty;
+        private static string getABTestingId() => string.Empty;
+        private static string getABTestingVariantId() => string.Empty;
+	public static string getUserId() => string.Empty;
+        private static void configureAutoDetectAppVersion(bool flag) { }
+```
+
 ### Debugging
 
+You may want to debug your wrapper from within the editor. To do this, do the following:
 
-
-4. Paste the following at the top of `GA_Wrapper` and `GA_PlayboxWrapper`. It must be in **both** scripts!
-
+1. Select the `GameAnalytics.Playbox` plugin, and under `Select platforms for plugin` make sure `Editor` is included.
+2. At the **top** of both the `GA_Wrapper` and `GA_PlayboxWrapper` scripts, paste the following:
 ```csharp
 #define UNITY_PLAYBOX
 #undef UNITY_EDITOR
 ```
 
-5. If you do not have any errors, you can remove these lines and are ready to continue.
+Make sure to **revert these changes after you are done!** These settings should commonly **not be used** during development as they may cause weird behavior or fill the game analytics web interface with data gathered during development (i.e. useless data). If you are working in a large team, it is recommended to debug your wrapper on another branch altogether.
