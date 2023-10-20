@@ -2,7 +2,7 @@
 Wrappers are used to add support for additional platforms should you need it. All events you send via Game Analytics will eventually reach the wrapper, which handles the actual sending of the event on a per-platform basis.
 
 We are going to extend the SDK to support the imaginary console **Playbox**. First, we need to add a custom wrapper. Provided you have the Game Analytics SDK installed as a local package (i.e. you can make changes), you can add a custom wrapper by doing the following:
-1. Under `GA-SDK-Unity/Runtime/Scripts/Wrapper`, create a new C# file. Call it something like `GA_PlayboxWrapper`.
+1. Under `GA-SDK-Unity/Runtime/Scripts/Wrapper`, create a new C# file. Call it `GA_PlayboxWrapper`.
 2. Paste the following:
 
 ```csharp
