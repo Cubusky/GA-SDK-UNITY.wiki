@@ -22,4 +22,4 @@ Essentially, these platforms are nothing more than a tag. This can make it confu
 - The `Platform` in the web tool is not important.
 - The `Platform` in Unity is only used to decide what `Game Key` and `Secret Key` to use.
 
-> Make them repeat these rules if necessary.
+> Make your team repeat these rules if necessary.
