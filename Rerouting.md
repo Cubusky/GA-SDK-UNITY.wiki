@@ -13,3 +13,5 @@ Platforms to the Game Analytics SDK are nothing more than keys. There is no need
 Here is an example of how to configure the `GameAnalyticsReroutingInitializer` to send our console data to mobile platforms:
 
 ![Rerouting Initializer](https://github.com/Cubusky/GA-SDK-UNITY/assets/27729987/c522bb4b-6457-4ef6-acba-0a44733fae47)
+
+Note that if we have Game Analytics set up to track data on Windows as well, it will pass the rerouters and initialize for Windows as normal.
