@@ -10,5 +10,6 @@ The easiest way to reroute to another platform would be to use the rerouting ini
 
 Platforms to the Game Analytics SDK are nothing more than keys. There is no need to worry about Linux data looking any different in the WSA web tool, so there is nothing to worry about when rerouting any of these platforms. 
 
-Here is an example of how to configure the `GameAnalyticsReroutingInitializer` to send our console data to phone platforms respectively:
+Here is an example of how to configure the `GameAnalyticsReroutingInitializer` to send our console data to mobile platforms:
+
 ![Rerouting Initializer](https://github.com/Cubusky/GA-SDK-UNITY/assets/27729987/c522bb4b-6457-4ef6-acba-0a44733fae47)
