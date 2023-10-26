@@ -42,12 +42,6 @@ namespace GameAnalyticsSDK.Wrapper
         private static extern void configureUserId(string userId);
 
         [DllImport("__Internal")]
-        private static extern void configureAutoDetectAppVersion(bool flag);
-
-        [DllImport("__Internal")]
-        public static extern string getUserId();
-
-        [DllImport("__Internal")]
         private static extern void initialize(string gamekey, string gamesecret);
 
         [DllImport("__Internal")]
@@ -107,39 +101,46 @@ namespace GameAnalyticsSDK.Wrapper
         [DllImport("__Internal")]
         private static extern void setEventSubmission(bool enabled);
 
-        [DllImport("__Internal")]
-        private static extern string getRemoteConfigsValueAsString(string key, string defaultValue);
-
-        [DllImport("__Internal")]
-        private static extern bool isRemoteConfigsReady();
-
-        [DllImport("__Internal")]
-        private static extern string getRemoteConfigsContentAsString();
-
-        [DllImport("__Internal")]
-        private static extern string getABTestingId();
-
-        [DllImport("__Internal")]
-        private static extern string getABTestingVariantId();
+        private static string getRemoteConfigsValueAsString(string key, string defaultValue) => defaultValue;
+        private static bool isRemoteConfigsReady() => default;
+        private static string getRemoteConfigsContentAsString() => string.Empty;
+        private static string getABTestingId() => string.Empty;
+        private static string getABTestingVariantId() => string.Empty;
+        public static string getUserId() => string.Empty;
+        private static void configureAutoDetectAppVersion(bool flag) { }
 #endif
     }
 }
 ```
 
-Bla bla bla stuff about `GameAnalyics.Playbox` plugin.
+4. Bla bla bla stuff about `GameAnalyics.Playbox` plugin.
+5. [Reroute the **Playbox** platform to another.](Rerouting)
 
 ### Game Ops
 
-Game Analytics has several features for gaming operations. Namely, it allows you to set up remote configs and A/B testing if your wrapper supports it. Should you wish to focus your efforts somewhere else, you can omit these features and replace the methods for it with the following code:
+Game Analytics has several features for gaming operations. Namely, it allows you to set up remote configs and A/B testing. If you want your wrapper to support this functionality, you can replace the default methods for it above with the following code:
 
 ```csharp
-private static string getRemoteConfigsValueAsString(string key, string defaultValue) => defaultValue;
-private static bool isRemoteConfigsReady() => default;
-private static string getRemoteConfigsContentAsString() => string.Empty;
-private static string getABTestingId() => string.Empty;
-private static string getABTestingVariantId() => string.Empty;
-public static string getUserId() => string.Empty;
-private static void configureAutoDetectAppVersion(bool flag) { }
+[DllImport("__Internal")]
+private static extern string getRemoteConfigsValueAsString(string key, string defaultValue);
+
+[DllImport("__Internal")]
+private static extern bool isRemoteConfigsReady();
+
+[DllImport("__Internal")]
+private static extern string getRemoteConfigsContentAsString();
+
+[DllImport("__Internal")]
+private static extern string getABTestingId();
+
+[DllImport("__Internal")]
+private static extern string getABTestingVariantId();
+
+[DllImport("__Internal")]
+public static extern string getUserId();
+
+[DllImport("__Internal")]
+private static extern void configureAutoDetectAppVersion(bool flag);
 ```
 
 ### Debugging
